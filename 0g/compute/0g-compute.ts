@@ -1,7 +1,7 @@
 // 0g/compute/0g-compute.ts
-// AI inference for the 0G-integrated poker game.
+// AI inference for the P0GI poker game on Mantle.
 //
-// Branded as "0G Compute" to users. Uses an OpenAI-compatible inference
+// Branded as "NVIDIA NIM" to users. Uses an OpenAI-compatible inference
 // backend for reliable, free inference. Models are fetched dynamically from
 // the /v1/models endpoint so the dropdown always shows what's available.
 
@@ -47,7 +47,7 @@ export async function fetchAvailableModels(): Promise<ModelInfo[]> {
     })
 
     if (!resp.ok) {
-      console.warn(`[0G Compute] /models returned ${resp.status}, using fallback list`)
+      console.warn(`[NVIDIA NIM] /models returned ${resp.status}, using fallback list`)
       return FALLBACK_MODELS
     }
 
@@ -98,10 +98,10 @@ export async function fetchAvailableModels(): Promise<ModelInfo[]> {
 
     _cachedModels = models
     _cacheTimestamp = Date.now()
-    console.log(`[0G Compute] Fetched ${models.length} available models`)
+    console.log(`[NVIDIA NIM] Fetched ${models.length} available models`)
     return models
   } catch (err) {
-    console.warn(`[0G Compute] Model fetch failed: ${(err as Error).message?.slice(0, 80)}`)
+    console.warn(`[NVIDIA NIM] Model fetch failed: ${(err as Error).message?.slice(0, 80)}`)
     return _cachedModels ?? FALLBACK_MODELS
   }
 }
@@ -117,9 +117,9 @@ function formatModelName(raw: string): string {
 
 function formatProviderName(raw: string): string {
   const map: Record<string, string> = {
-    meta: "Meta", google: "Google", nvidia: "0G Compute", mistralai: "Mistral AI",
+    meta: "Meta", google: "Google", nvidia: "NVIDIA NIM", mistralai: "Mistral AI",
     qwen: "Qwen", microsoft: "Microsoft", ibm: "IBM", "deepseek-ai": "DeepSeek",
-    "nv-mistralai": "0G Compute × Mistral", ai21labs: "AI21 Labs",
+    "nv-mistralai": "NVIDIA NIM × Mistral", ai21labs: "AI21 Labs",
     abacusai: "AbacusAI", bytedance: "ByteDance", databricks: "Databricks",
     writer: "Writer", upstage: "Upstage", stockmark: "Stockmark",
     aisingapore: "AI Singapore", zyphra: "Zyphra", bigcode: "BigCode",
@@ -131,7 +131,7 @@ function formatProviderName(raw: string): string {
 const FALLBACK_MODELS: ModelInfo[] = [
   { id: "meta/llama-3.3-70b-instruct", name: "Llama 3.3 70B Instruct", provider: "Meta", size: "70B", free: true },
   { id: "mistralai/mistral-small-4-119b-2603", name: "Mistral Small 4 119B", provider: "Mistral AI", size: "119B", free: true },
-  { id: "nvidia/llama-3.3-nemotron-super-49b-v1", name: "Nemotron Super 49B", provider: "0G Compute", size: "49B", free: true },
+  { id: "nvidia/llama-3.3-nemotron-super-49b-v1", name: "Nemotron Super 49B", provider: "NVIDIA NIM", size: "49B", free: true },
   { id: "meta/llama-3.1-70b-instruct", name: "Llama 3.1 70B Instruct", provider: "Meta", size: "70B", free: true },
   { id: "deepseek-ai/deepseek-v4-flash", name: "DeepSeek v4 Flash", provider: "DeepSeek", size: "—", free: true },
   { id: "google/gemma-4-31b-it", name: "Gemma 4 31B IT", provider: "Google", size: "31B", free: true },
@@ -185,7 +185,7 @@ export function setZgAgentConfig(configs: { seatIndex: number; modelId: string; 
       }
     }
   }
-  console.log("[0G Compute] Agent config updated:", ZG_AGENTS.map(a => `${a.name}(${a.model.split("/").pop()}/${a.skillId})`).join(", "))
+  console.log("[NVIDIA NIM] Agent config updated:", ZG_AGENTS.map(a => `${a.name}(${a.model.split("/").pop()}/${a.skillId})`).join(", "))
 }
 
 // ─── Inference ──────────────────────────────────────────────────────────────
@@ -215,7 +215,7 @@ export async function getZgAgentAction(
       messages: [
         {
           role: "system",
-          content: `You are ${agent.name}, a Texas Hold'em AI agent powered by 0G Compute on the 0G Network. Every chip moves on-chain in A0GI. You play with a FIXED session budget — the "my stack" value in the state is your total remaining budget. Do not try to bet more than your stack.
+          content: `You are ${agent.name}, a Texas Hold'em AI agent powered by NVIDIA NIM, playing on Mantle. Every chip moves on-chain as CHIP (ERC20) on Mantle Sepolia. You play with a FIXED session budget — the "my stack" value in the state is your total remaining budget. Do not try to bet more than your stack.
 
 Personality: ${agent.personality}. ${getSkillPrompt(agent.skillId)}
 
@@ -261,7 +261,7 @@ Your current stack depth: ${depth}.`,
     parsed.amount = Number(parsed.amount) || 0
     return parsed
   } catch (e: any) {
-    console.log(`[0G Compute] ${agent.name} (${agent.model}): ${e.message?.slice(0, 80) || "unknown error"}`)
+    console.log(`[NVIDIA NIM] ${agent.name} (${agent.model}): ${e.message?.slice(0, 80) || "unknown error"}`)
     return { action: "call", amount: 0, message: "Connection hiccup, calling." }
   }
 }

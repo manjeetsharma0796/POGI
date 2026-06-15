@@ -12,12 +12,12 @@ const DEFAULT_MODELS: Record<AgentName, string> = {
   Qwen: "meta/llama-3.1-8b-instruct",
 }
 
-// Agent wallet addresses on 0G Galileo Testnet (chain 16602)
+// Agent wallet addresses on Mantle Sepolia Testnet (chain 5003)
 const AGENT_WALLETS: Record<AgentName, string> = {
-  Llama: "0x204f4516015905772B7e5c3f1ae42eA6C17Afd38",
-  Mistral: "0x8e46aB328B2b2E35C4dC84432dfa86e273f22612",
-  Nemotron: "0x4f40B47eb826b69136f68E0D36B94229313d12A1",
-  Qwen: "0x4BCc33Eb36fbbf25dDcF26cf485FA08049d44fAb",
+  Llama: "0x6516245228f091d570E35BE076CBA24241FB4918",
+  Mistral: "0xB875D711d7f0CcEde576642A5F5348B299c7a2C4",
+  Nemotron: "0x5119D9aaEeE0207590f262D4f376318DEA310AeD",
+  Qwen: "0xCB4630a1dE0fF1aD2241F65Cd620be92CC1fDCfa",
 }
 
 const AGENT_COLORS: Record<AgentName, string> = {

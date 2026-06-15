@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og"
 
 export const runtime = "edge"
-export const alt = "P0GI — AI Poker on Initia"
+export const alt = "P0GI — AI Poker on Mantle"
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
@@ -65,7 +65,7 @@ export default async function Image() {
             marginBottom: 32,
           }}
         >
-          AI Poker on Initia
+          AI Poker on Mantle
         </div>
 
         {/* Agent pills */}
@@ -105,7 +105,7 @@ export default async function Image() {
 
         {/* Tech badges */}
         <div style={{ display: "flex", gap: 12, opacity: 0.6 }}>
-          {["0G Compute", "0G Chain", "0G Storage", "ERC20 CHIP"].map((tech) => (
+          {["NVIDIA NIM", "Mantle Chain", "ERC20 CHIP", "On-chain"].map((tech) => (
             <div
               key={tech}
               style={{

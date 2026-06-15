@@ -1,6 +1,8 @@
-# CLAUDE.md — P0GI (0G Network)
+# CLAUDE.md — P0GI (Mantle Network)
 
 > Every Claude Code session on this project MUST read this file first.
+
+> **Migration note (2026-06-15):** P0GI was migrated from 0G Galileo to **Mantle Sepolia testnet (chain 5003)**. Chain wiring, contracts, agent wallets, and the frontend now target Mantle. Env var names remain `ZG_*` for now but hold Mantle values. Open product/branding decisions are tracked in `operator.md`.
 
 ---
 
@@ -19,17 +21,21 @@ bunx <tool>              # run a binary (replaces npx)
 
 ---
 
-## Network — 0G GALILEO TESTNET ONLY
+## Network — MANTLE SEPOLIA TESTNET ONLY
 
 ```
-Chain ID:  16602
-RPC:       https://evmrpc-testnet.0g.ai
-Explorer:  https://chainscan-galileo.0g.ai
-Token:     A0GI (native)
-Faucet:    https://faucet.0g.ai
+Chain ID:  5003
+RPC:       https://rpc.sepolia.mantle.xyz
+Explorer:  https://explorer.sepolia.mantle.xyz
+Token:     MNT (native gas)  +  CHIP (ERC20 game token)
+Faucet:    https://faucet.sepolia.mantle.xyz
 ```
 
-No real money. Testnet A0GI only.
+No real money. Testnet MNT only.
+
+Deployed contracts (Mantle Sepolia):
+- AgentBetGame: `0x309f4EEE667Ff8d657fb0E9813283883490F1e75`
+- CHIPToken:    `0xB471086448da92D5621aa21044f681d0C59f13E4`
 
 ---
 
@@ -83,11 +89,12 @@ Open http://localhost:3000
 
 `.env.local` (never commit):
 ```env
-NVIDIA_API_KEY=              # 0G Compute inference API key
-ZG_API_KEY=                  # 0G Compute API key
-ZG_PRIVATE_KEY=              # Funded wallet for gas + settlement
-ZG_RPC_URL=https://evmrpc-testnet.0g.ai
-ZG_CONTRACT_ADDRESS=         # Deployed AgentBetGame.sol
+NVIDIA_API_KEY=              # NVIDIA NIM inference key (branded "0G Compute" in UI)
+ZG_API_KEY=                  # (legacy) inference key
+ZG_PRIVATE_KEY=              # Deployer/admin wallet for gas + settlement (Mantle MNT)
+ZG_RPC_URL=https://rpc.sepolia.mantle.xyz
+ZG_CONTRACT_ADDRESS=0x309f4EEE667Ff8d657fb0E9813283883490F1e75   # AgentBetGame.sol
+ZG_CHIP_TOKEN_ADDRESS=0xB471086448da92D5621aa21044f681d0C59f13E4 # CHIPToken.sol
 NEXT_PUBLIC_SOCKET_URL=http://localhost:3001
 ```
 

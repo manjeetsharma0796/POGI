@@ -51,7 +51,7 @@ export function ConnectWalletButton() {
           <line x1="12" y1="9" x2="12" y2="13" />
           <line x1="12" y1="17" x2="12.01" y2="17" />
         </svg>
-        Switch to 0G
+        Switch to Mantle
       </button>
     )
   }
@@ -94,7 +94,7 @@ export function ConnectWalletButton() {
             <div className="px-4 py-3 border-b border-[#1a2236]">
               <div className="flex items-center gap-2 mb-1">
                 <div className="w-2 h-2 rounded-full bg-[#00D4AA]" />
-                <span className="text-xs text-[#00D4AA] font-medium">0G Galileo Testnet</span>
+                <span className="text-xs text-[#00D4AA] font-medium">Mantle Sepolia Testnet</span>
               </div>
               <p className="font-mono text-xs text-[#888] break-all">{address}</p>
             </div>
@@ -110,7 +110,7 @@ export function ConnectWalletButton() {
             {/* Actions */}
             <div className="p-2 flex flex-col gap-1">
               <a
-                href={`https://chainscan-galileo.0g.ai/address/${address}`}
+                href={`https://explorer.sepolia.mantle.xyz/address/${address}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 px-3 py-2 rounded-lg text-xs text-[#888] hover:bg-[#1a2236] hover:text-white transition-colors"
@@ -121,11 +121,11 @@ export function ConnectWalletButton() {
                   <polyline points="15 3 21 3 21 9" />
                   <line x1="10" y1="14" x2="21" y2="3" />
                 </svg>
-                View on 0G Explorer
+                View on Mantle Explorer
               </a>
 
               <a
-                href="https://faucet.0g.ai"
+                href="https://faucet.sepolia.mantle.xyz"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 px-3 py-2 rounded-lg text-xs text-[#888] hover:bg-[#1a2236] hover:text-white transition-colors"
@@ -136,7 +136,7 @@ export function ConnectWalletButton() {
                   <path d="M12 2v6l-3-3" />
                   <path d="M5 16a7 7 0 1 0 14 0c0-3.87-7-11-7-11S5 12.13 5 16z" />
                 </svg>
-                Get A0GI from Faucet
+                Get MNT from Faucet
               </a>
 
               <button

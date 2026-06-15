@@ -2,9 +2,13 @@ import hre from "hardhat";
 
 async function main() {
   const network = hre.network.name;
-  const explorerBase = network === "0g-mainnet"
-    ? "https://chainscan.0g.ai"
-    : "https://chainscan-galileo.0g.ai";
+  const EXPLORERS = {
+    "mantle-testnet": "https://explorer.sepolia.mantle.xyz",
+    "mantle-mainnet": "https://explorer.mantle.xyz",
+    "0g-testnet": "https://chainscan-galileo.0g.ai",
+    "0g-mainnet": "https://chainscan.0g.ai",
+  };
+  const explorerBase = EXPLORERS[network] ?? "https://explorer.sepolia.mantle.xyz";
 
   // ── Deploy P0GI Game (AgentBetGame) ────────────────────────────────────────
 
@@ -34,8 +38,11 @@ async function main() {
   await game.deploymentTransaction().wait(confirmations);
   await chip.deploymentTransaction().wait(confirmations);
 
-  // ── Verify contracts ──────────────────────────────────────────────────────
+  // ── Verify contracts (skip with SKIP_VERIFY=1) ────────────────────────────
 
+  if (process.env.SKIP_VERIFY) {
+    console.log("\nSKIP_VERIFY set — skipping contract verification.");
+  } else
   for (const { name, address, args } of [
     { name: "AgentBetGame", address: gameAddress, args: [] },
     { name: "CHIPToken", address: chipAddress, args: [INITIAL_SUPPLY] },

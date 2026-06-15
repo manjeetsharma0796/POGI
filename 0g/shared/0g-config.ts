@@ -11,13 +11,13 @@ import { join } from "path"
 // ─── Chain Config ───────────────────────────────────────────────────────────
 
 export const ZG_CHAIN = {
-  chainId: 16602,
-  rpc: process.env.ZG_RPC_URL || "https://evmrpc-testnet.0g.ai",
-  explorer: "https://chainscan-galileo.0g.ai",
-  denom: "A0GI",
-  displayDenom: "0G",
+  chainId: 5003,
+  rpc: process.env.ZG_RPC_URL || "https://rpc.sepolia.mantle.xyz",
+  explorer: "https://explorer.sepolia.mantle.xyz",
+  denom: "MNT",
+  displayDenom: "MNT",
   decimals: 18,
-  gasPrices: "10000000000", // 10 gwei
+  gasPrices: "20000000", // Mantle Sepolia
 } as const
 
 // ─── Wallet Addresses ───────────────────────────────────────────────────────

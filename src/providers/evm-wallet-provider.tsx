@@ -2,15 +2,15 @@
 
 import { createContext, useContext, useState, useEffect, useCallback, ReactNode } from "react"
 
-// 0G Galileo Testnet
-const CHAIN_ID = 16602
-const CHAIN_ID_HEX = "0x40DA"
+// Mantle Sepolia Testnet
+const CHAIN_ID = 5003
+const CHAIN_ID_HEX = "0x138B"
 const CHAIN_CONFIG = {
   chainId: CHAIN_ID_HEX,
-  chainName: "0G Galileo Testnet",
-  nativeCurrency: { name: "A0GI", symbol: "A0GI", decimals: 18 },
-  rpcUrls: ["https://evmrpc-testnet.0g.ai"],
-  blockExplorerUrls: ["https://chainscan-galileo.0g.ai"],
+  chainName: "Mantle Sepolia Testnet",
+  nativeCurrency: { name: "Mantle", symbol: "MNT", decimals: 18 },
+  rpcUrls: ["https://rpc.sepolia.mantle.xyz"],
+  blockExplorerUrls: ["https://explorer.sepolia.mantle.xyz"],
 }
 
 interface EvmWalletState {
@@ -113,7 +113,7 @@ export function EvmWalletProvider({ children }: { children: ReactNode }) {
     })
   }, [])
 
-  // Switch to 0G Galileo Testnet
+  // Switch to Mantle Sepolia Testnet
   const switchToZgChain = useCallback(async () => {
     const eth = (window as any).ethereum
     if (!eth) return

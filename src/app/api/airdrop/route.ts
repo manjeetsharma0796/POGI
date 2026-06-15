@@ -4,15 +4,15 @@ import { NextRequest, NextResponse } from "next/server"
  * POST /api/airdrop
  * Body: { address: "0x..." }
  *
- * Sends a small amount of A0GI from the gas-station wallet to the given
- * address on 0G Galileo Testnet. One-shot faucet-style: subsequent calls
+ * Sends a small amount of MNT from the gas-station wallet to the given
+ * address on Mantle Sepolia Testnet. One-shot faucet-style: subsequent calls
  * for the same address return their current balance without re-sending.
  *
- * NOTE: For testnet use only. For mainnet, redirect users to the 0G faucet.
+ * NOTE: For testnet use only. For mainnet, redirect users to the Mantle faucet.
  */
 
 const claimed = new Set<string>()
-const ZG_RPC_URL = process.env.ZG_RPC_URL || "https://evmrpc-testnet.0g.ai"
+const ZG_RPC_URL = process.env.ZG_RPC_URL || "https://rpc.sepolia.mantle.xyz"
 
 async function getBalance(address: string): Promise<number> {
   try {
@@ -52,12 +52,12 @@ export async function POST(req: NextRequest) {
       status: "already_claimed",
       address,
       balance: bal,
-      network: "0G Galileo Testnet",
+      network: "Mantle Sepolia Testnet",
     })
   }
 
   // For now, just check balance — actual transfers happen through
-  // the 0G faucet or fund-agents.ts script
+  // the Mantle faucet or fund-agents.ts script
   try {
     const bal = await getBalance(address)
     claimed.add(address)
@@ -65,8 +65,8 @@ export async function POST(req: NextRequest) {
       status: bal > 0 ? "has_balance" : "no_balance",
       address,
       balance: bal,
-      network: "0G Galileo Testnet",
-      faucet: "https://faucet.0g.ai",
+      network: "Mantle Sepolia Testnet",
+      faucet: "https://faucet.sepolia.mantle.xyz",
     })
   } catch (err) {
     const msg = (err as Error).message?.slice(0, 200) ?? "balance check failed"

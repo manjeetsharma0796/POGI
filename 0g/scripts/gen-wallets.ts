@@ -29,7 +29,7 @@ function printAddresses(wallets: WalletsFile): void {
     }
   }
   console.log(
-    "\nFund these addresses with 0G testnet tokens from https://faucet.0g.ai",
+    "\nFund these addresses with Mantle Sepolia testnet MNT from https://faucet.sepolia.mantle.xyz",
   );
   console.log();
 }

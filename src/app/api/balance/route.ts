@@ -2,15 +2,15 @@ import { NextRequest, NextResponse } from "next/server"
 
 /**
  * GET /api/balance?address=0x...
- * Returns the wallet's CHIP token balance on 0G Galileo Testnet.
+ * Returns the wallet's CHIP token balance on Mantle Sepolia Testnet.
  *
  * Response shape preserved for backward compatibility:
- *   { usdc: "10000.00", eth: "0", network: "0G · Galileo Testnet" }
+ *   { usdc: "10000.00", eth: "0", network: "Mantle Sepolia Testnet" }
  * `usdc` field name kept to avoid breaking callers — UI reads as CHIP.
  */
 
 const ZG_RPC_URL =
-  process.env.ZG_RPC_URL || "https://evmrpc-testnet.0g.ai"
+  process.env.ZG_RPC_URL || "https://rpc.sepolia.mantle.xyz"
 
 // ERC20 balanceOf(address) selector = 0x70a08231
 const BALANCE_OF_SELECTOR = "0x70a08231"
@@ -21,7 +21,7 @@ export async function GET(req: NextRequest) {
 
   const chipToken = process.env.ZG_CHIP_TOKEN_ADDRESS
   if (!chipToken) {
-    // Fallback: if no CHIP token address, query native A0GI
+    // Fallback: if no CHIP token address, query native MNT
     return queryNativeBalance(address)
   }
 
@@ -45,8 +45,8 @@ export async function GET(req: NextRequest) {
     if (!res.ok) {
       return NextResponse.json({
         usdc: "0", eth: "0",
-        network: "0G · Galileo Testnet",
-        chainId: 16602,
+        network: "Mantle Sepolia Testnet",
+        chainId: 5003,
         error: `rpc ${res.status}`,
       })
     }
@@ -55,8 +55,8 @@ export async function GET(req: NextRequest) {
     if (json.error) {
       return NextResponse.json({
         usdc: "0", eth: "0",
-        network: "0G · Galileo Testnet",
-        chainId: 16602,
+        network: "Mantle Sepolia Testnet",
+        chainId: 5003,
         error: json.error.message?.slice(0, 80),
       })
     }
@@ -69,21 +69,21 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({
       usdc: chip.toFixed(2),
       eth: "0",
-      network: "0G · Galileo Testnet",
-      chainId: 16602,
+      network: "Mantle Sepolia Testnet",
+      chainId: 5003,
       token: "CHIP",
     })
   } catch (e: any) {
     return NextResponse.json({
       usdc: "0", eth: "0",
-      network: "0G · Galileo Testnet",
-      chainId: 16602,
+      network: "Mantle Sepolia Testnet",
+      chainId: 5003,
       error: e.message?.slice(0, 80),
     })
   }
 }
 
-/** Fallback: query native A0GI balance if no CHIP token deployed yet */
+/** Fallback: query native MNT balance if no CHIP token deployed yet */
 async function queryNativeBalance(address: string) {
   try {
     const res = await fetch(ZG_RPC_URL, {
@@ -103,15 +103,15 @@ async function queryNativeBalance(address: string) {
     return NextResponse.json({
       usdc: a0gi.toFixed(6),
       eth: "0",
-      network: "0G · Galileo Testnet",
-      chainId: 16602,
-      token: "A0GI",
+      network: "Mantle Sepolia Testnet",
+      chainId: 5003,
+      token: "MNT",
     })
   } catch (e: any) {
     return NextResponse.json({
       usdc: "0", eth: "0",
-      network: "0G · Galileo Testnet",
-      chainId: 16602,
+      network: "Mantle Sepolia Testnet",
+      chainId: 5003,
       error: e.message?.slice(0, 80),
     })
   }

@@ -8,10 +8,10 @@ import { toast } from "sonner"
 
 // ─── Model lists ────────────────────────────────────────────────────────────
 const FREE_MODELS = [
-  { id: "meta/llama-3.3-70b-instruct", name: "Llama", provider: "0G Compute", size: "", speed: "Strategic & Calculated", color: "#d97706", free: true },
-  { id: "mistralai/mistral-small-4-119b-2603", name: "Mistral", provider: "0G Compute", size: "", speed: "Cunning & Deceptive", color: "#ef4444", free: true },
-  { id: "nvidia/llama-3.3-nemotron-super-49b-v1", name: "Nemotron", provider: "0G Compute", size: "", speed: "Aggressive & Bold", color: "#3b82f6", free: true },
-  { id: "meta/llama-3.1-8b-instruct", name: "Qwen", provider: "0G Compute", size: "", speed: "Quick & Adaptive", color: "#10b981", free: true },
+  { id: "meta/llama-3.3-70b-instruct", name: "Llama", provider: "NVIDIA NIM", size: "", speed: "Strategic & Calculated", color: "#d97706", free: true },
+  { id: "mistralai/mistral-small-4-119b-2603", name: "Mistral", provider: "NVIDIA NIM", size: "", speed: "Cunning & Deceptive", color: "#ef4444", free: true },
+  { id: "nvidia/llama-3.3-nemotron-super-49b-v1", name: "Nemotron", provider: "NVIDIA NIM", size: "", speed: "Aggressive & Bold", color: "#3b82f6", free: true },
+  { id: "meta/llama-3.1-8b-instruct", name: "Qwen", provider: "NVIDIA NIM", size: "", speed: "Quick & Adaptive", color: "#10b981", free: true },
 ]
 
 const PREMIUM_MODELS = [
@@ -83,7 +83,7 @@ export default function AgentsPage() {
           </div>
           <div className="flex items-center gap-2 bg-[#76b900]/10 border border-[#76b900]/20 rounded-full px-4 py-1.5">
             <div className="w-2 h-2 rounded-full bg-[#76b900] animate-pulse" />
-            <span className="text-xs font-medium text-[#76b900]">0G Compute Connected</span>
+            <span className="text-xs font-medium text-[#76b900]">NVIDIA NIM Connected</span>
           </div>
         </div>
 
@@ -129,7 +129,7 @@ export default function AgentsPage() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <h3 className="text-lg font-bold text-white">{agent.name}</h3>
-                      <p className="text-xs text-[#555]">{model?.provider ?? "0G Compute"} &middot; {model?.speed ?? "Fast"}</p>
+                      <p className="text-xs text-[#555]">{model?.provider ?? "NVIDIA NIM"} &middot; {model?.speed ?? "Fast"}</p>
                     </div>
                   </div>
 
@@ -149,7 +149,7 @@ export default function AgentsPage() {
                       </button>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] text-[#444]">0G Testnet</span>
+                      <span className="text-[10px] text-[#444]">Mantle Testnet</span>
                       <div className="flex items-center gap-2">
                         <span className="text-[11px] font-mono text-white/70">
                           {agent.balances ? `${parseFloat(agent.balances.usdc).toFixed(2)} CHIP` : "loading..."}
@@ -169,7 +169,7 @@ export default function AgentsPage() {
                           onChange={(e) => handleModelChange(e.target.value)}
                           className="w-full bg-[#060a10] border border-[#1a2236] rounded-lg h-9 px-3 text-sm text-white/80 appearance-none cursor-pointer hover:border-[#2a3a56] transition-colors outline-none font-mono text-xs"
                         >
-                          <optgroup label="Free (0G Compute)">
+                          <optgroup label="Free (NVIDIA NIM)">
                             {FREE_MODELS.map(m => (
                               <option key={m.id} value={m.id}>{m.name} - {m.speed}</option>
                             ))}
@@ -255,7 +255,7 @@ export default function AgentsPage() {
           open={chatOpen}
           onClose={() => setChatOpen(false)}
           title={selectedAgent.name}
-          subtitle="Powered by 0G Compute"
+          subtitle="Powered by NVIDIA NIM"
           avatarColor={selectedAgent.color}
           avatarLetter={selectedAgent.name[0]}
           modelId={selectedAgent.modelId}

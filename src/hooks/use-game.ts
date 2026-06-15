@@ -198,7 +198,7 @@ export function useGame() {
           description: `${event.message}`,
           duration: 15000,
           action: {
-            label: "View on 0G Explorer ↗",
+            label: "View on Mantle Explorer ↗",
             onClick: () => window.open(txUrl, "_blank"),
           },
           style: { background: "#0c1018", border: "1px solid #76b900", color: "#fff" },

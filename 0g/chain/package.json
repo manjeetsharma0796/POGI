@@ -4,8 +4,10 @@
   "private": true,
   "scripts": {
     "compile": "hardhat compile",
-    "deploy:testnet": "hardhat run scripts/deploy.js --network 0g-testnet",
-    "deploy:mainnet": "hardhat run scripts/deploy.js --network 0g-mainnet"
+    "deploy:testnet": "hardhat run scripts/deploy.js --network mantle-testnet",
+    "deploy:mainnet": "hardhat run scripts/deploy.js --network mantle-mainnet",
+    "deploy:0g-testnet": "hardhat run scripts/deploy.js --network 0g-testnet",
+    "deploy:0g-mainnet": "hardhat run scripts/deploy.js --network 0g-mainnet"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox": "^6.1.2",

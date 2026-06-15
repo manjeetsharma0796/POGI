@@ -1,22 +1,22 @@
 /**
- * fund-agents.ts -- Fund agent wallets with CHIP tokens + gas A0GI on 0G Testnet.
+ * fund-agents.ts -- Fund agent wallets with CHIP tokens + gas MNT on Mantle Sepolia Testnet.
  *
  * Usage:
  *   bun run 0g/scripts/fund-agents.ts
  *
  * Env (from .env.local):
- *   FUNDER_PRIVATE_KEY       (required) - private key of wallet holding CHIP + A0GI
+ *   FUNDER_PRIVATE_KEY       (required) - private key of wallet holding CHIP + MNT
  *   ZG_CHIP_TOKEN_ADDRESS    (required) - deployed CHIPToken contract address
  *   CHIP_AMOUNT              (optional) - CHIP per agent, default 10000
- *   GAS_AMOUNT               (optional) - A0GI per agent for gas, default 0.01
+ *   GAS_AMOUNT               (optional) - MNT per agent for gas, default 0.01
  */
 
 import { ethers } from "ethers";
 import * as fs from "fs";
 import * as path from "path";
 
-const RPC_URL = "https://evmrpc-testnet.0g.ai";
-const CHAIN_ID = 16602;
+const RPC_URL = process.env.MANTLE_RPC_URL || "https://rpc.sepolia.mantle.xyz";
+const CHAIN_ID = 5003;
 const AGENT_NAMES = ["Llama", "Mistral", "Nemotron", "Qwen"] as const;
 const GAS_STATION = "gas-station";
 
@@ -61,9 +61,9 @@ async function main(): Promise<void> {
   const chip = new ethers.Contract(chipTokenAddr, ERC20_ABI, funder);
 
   console.log(`Funder:     ${funder.address}`);
-  const funderA0GI = await provider.getBalance(funder.address);
+  const funderMNT = await provider.getBalance(funder.address);
   const funderCHIP: bigint = await chip.balanceOf(funder.address);
-  console.log(`A0GI bal:   ${ethers.formatEther(funderA0GI)} A0GI`);
+  console.log(`MNT bal:   ${ethers.formatEther(funderMNT)} MNT`);
   console.log(`CHIP bal:   ${ethers.formatEther(funderCHIP)} CHIP`);
   console.log(`Token:      ${chipTokenAddr}\n`);
 
@@ -82,7 +82,7 @@ async function main(): Promise<void> {
   const gasWei = ethers.parseEther(gasPerAgent);
   const totalChip = chipWei * BigInt(targets.length);
 
-  console.log(`Sending ${chipPerAgent} CHIP + ${gasPerAgent} A0GI to each of ${targets.length} wallets`);
+  console.log(`Sending ${chipPerAgent} CHIP + ${gasPerAgent} MNT to each of ${targets.length} wallets`);
   console.log(`Total CHIP needed: ${ethers.formatEther(totalChip)}\n`);
 
   if (funderCHIP < totalChip) {
@@ -90,7 +90,7 @@ async function main(): Promise<void> {
     process.exit(1);
   }
 
-  // Send CHIP tokens + gas A0GI sequentially
+  // Send CHIP tokens + gas MNT sequentially
   for (const { name, address } of targets) {
     try {
       // Send CHIP
@@ -99,11 +99,11 @@ async function main(): Promise<void> {
       await chipTx.wait(1);
       console.log(`    CHIP tx: ${chipTx.hash}`);
 
-      // Send gas A0GI
-      console.log(`  ${name}: sending ${gasPerAgent} A0GI for gas...`);
+      // Send gas MNT
+      console.log(`  ${name}: sending ${gasPerAgent} MNT for gas...`);
       const gasTx = await funder.sendTransaction({ to: address, value: gasWei });
       await gasTx.wait(1);
-      console.log(`    A0GI tx: ${gasTx.hash}`);
+      console.log(`    MNT tx: ${gasTx.hash}`);
     } catch (err) {
       console.error(`  FAILED ${name}: ${(err as Error).message}`);
     }
@@ -114,12 +114,12 @@ async function main(): Promise<void> {
   for (const { name, address } of targets) {
     const a0gi = await provider.getBalance(address);
     const chipBal: bigint = await chip.balanceOf(address);
-    console.log(`  ${name.padEnd(14)} ${ethers.formatEther(chipBal).padStart(12)} CHIP  |  ${ethers.formatEther(a0gi).padStart(10)} A0GI  (${address})`);
+    console.log(`  ${name.padEnd(14)} ${ethers.formatEther(chipBal).padStart(12)} CHIP  |  ${ethers.formatEther(a0gi).padStart(10)} MNT  (${address})`);
   }
 
-  const funderA0GIAfter = await provider.getBalance(funder.address);
+  const funderMNTAfter = await provider.getBalance(funder.address);
   const funderCHIPAfter: bigint = await chip.balanceOf(funder.address);
-  console.log(`\n  Funder         ${ethers.formatEther(funderCHIPAfter).padStart(12)} CHIP  |  ${ethers.formatEther(funderA0GIAfter).padStart(10)} A0GI  (${funder.address})\n`);
+  console.log(`\n  Funder         ${ethers.formatEther(funderCHIPAfter).padStart(12)} CHIP  |  ${ethers.formatEther(funderMNTAfter).padStart(10)} MNT  (${funder.address})\n`);
 }
 
 main().catch((err) => {

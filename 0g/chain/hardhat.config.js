@@ -20,6 +20,17 @@ export default {
     artifacts: "./artifacts",
   },
   networks: {
+    "mantle-testnet": {
+      url: process.env.MANTLE_RPC_URL || "https://rpc.sepolia.mantle.xyz",
+      chainId: 5003,
+      accounts: [PRIVATE_KEY],
+    },
+    "mantle-mainnet": {
+      url: "https://rpc.mantle.xyz",
+      chainId: 5000,
+      accounts: [PRIVATE_KEY],
+    },
+    // Legacy 0G networks (kept for reference; project migrated to Mantle)
     "0g-testnet": {
       url: "https://evmrpc-testnet.0g.ai",
       chainId: 16602,
@@ -33,10 +44,29 @@ export default {
   },
   etherscan: {
     apiKey: {
+      "mantle-testnet": process.env.MANTLE_EXPLORER_API_KEY || "no-api-key-needed",
+      "mantle-mainnet": process.env.MANTLE_EXPLORER_API_KEY || "no-api-key-needed",
       "0g-testnet": "no-api-key-needed",
       "0g-mainnet": "no-api-key-needed",
     },
     customChains: [
+      {
+        network: "mantle-testnet",
+        chainId: 5003,
+        urls: {
+          // Blockscout API — accepts any apiKey, no signup needed
+          apiURL: "https://explorer.sepolia.mantle.xyz/api",
+          browserURL: "https://explorer.sepolia.mantle.xyz",
+        },
+      },
+      {
+        network: "mantle-mainnet",
+        chainId: 5000,
+        urls: {
+          apiURL: "https://explorer.mantle.xyz/api",
+          browserURL: "https://explorer.mantle.xyz",
+        },
+      },
       {
         network: "0g-testnet",
         chainId: 16602,
@@ -54,5 +84,9 @@ export default {
         },
       },
     ],
+  },
+  // Sourcify verification (no API key required) — works for Mantle.
+  sourcify: {
+    enabled: true,
   },
 };

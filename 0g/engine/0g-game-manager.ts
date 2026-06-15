@@ -1,6 +1,6 @@
 // 0g/engine/0g-game-manager.ts
 // Texas Hold'em game manager wired to the full 0G stack:
-//   - 0G Compute for AI inference (router API or TEE-sealed)
+//   - NVIDIA NIM for AI inference (router API or TEE-sealed)
 //   - 0G Chain for on-chain settlements
 //   - 0G Storage for immutable game history + KV leaderboard
 //
@@ -11,7 +11,7 @@ import { createPokerEngine, AGENT_NAMES, STARTING_STACK, INITIAL_BET } from "../
 import type { PokerState, PokerEngine } from "../../modules/engine/poker"
 import type { AgentName, GameEvent, ActionType, GameState, Agent } from "../../modules/shared/types"
 
-// ── 0G Compute (AI inference) ───────────────────────────────────────────────
+// ── NVIDIA NIM (AI inference) ───────────────────────────────────────────────
 import {
   getAgentActionFromProvider,
   getDefaultAgents,
@@ -185,7 +185,7 @@ export function createGameManager(): ZgGameManager {
 
     const ctx = { minRaise, bigBlind: FIXED_BET_CENTS }
 
-    log("COMPUTE", `0G Compute → ${player.name} (${agent.model}) | stack: ${usd(player.stack)} pot: ${usd(s.pot)} call: ${usd(callAmount)}`)
+    log("COMPUTE", `NVIDIA NIM → ${player.name} (${agent.model}) | stack: ${usd(player.stack)} pot: ${usd(s.pot)} call: ${usd(callAmount)}`)
     const decision = await getAgentActionFromProvider(agent, gameState, ctx)
     log("COMPUTE", `${player.name}: ${decision.action} ${decision.amount} — "${decision.message}"`)
     const verificationBadge = ""
@@ -339,6 +339,9 @@ export function createGameManager(): ZgGameManager {
     finalState: PokerState,
     settlements: { from: string; to: string; amount: number; txHash: string }[],
   ): Promise<void> {
+    // 0G Storage / KV is not available on Mantle. Skip cleanly when the
+    // indexer endpoint isn't configured (see operator.md "Storage decision").
+    if (!process.env.ZG_INDEXER_RPC) return
     try {
       const sessionData: GameSessionData = {
         gameId,
@@ -391,7 +394,7 @@ export function createGameManager(): ZgGameManager {
 
     clearLogs()
     printLogPaths()
-    log("INIT", `=== GAME START — 0G Compute Network ===`)
+    log("INIT", `=== GAME START — NVIDIA NIM Network ===`)
     log("INIT", `Game ID: ${gameId}`)
 
     // ── Setup wallets ───────────────────────────────────────────────────────
@@ -519,7 +522,7 @@ export function createGameManager(): ZgGameManager {
           message: `${winner.name} wins ${usd(potAmount)} with ${winner.handName}`,
         })
 
-        // ── 0G chain settlement ─────────────────────────────────────────────
+        // ── Mantle settlement ───────────────────────────────────────────────
 
         const txHashes: string[] = []
         try {
@@ -532,12 +535,12 @@ export function createGameManager(): ZgGameManager {
               }))
               .filter(p => p.loss > 0)
 
-            log("CHAIN", `Settling on 0G chain: pot=${usd(potAmount)} winner=${winner.name} losers=${losers.map(l => `${l.name}:${usd(l.loss)}`).join(",")}`)
+            log("CHAIN", `Settling on Mantle: pot=${usd(potAmount)} winner=${winner.name} losers=${losers.map(l => `${l.name}:${usd(l.loss)}`).join(",")}`)
 
             emit({
               type: "action", handNumber,
               message: "settlement_started",
-              action: { action: "call", amount: 0, message: "Signing & broadcasting 0G transfers..." },
+              action: { action: "call", amount: 0, message: "Signing & broadcasting Mantle transfers..." },
             })
 
             for (const loser of losers) {

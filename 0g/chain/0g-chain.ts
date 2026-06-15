@@ -6,8 +6,8 @@ const ABI = [
   "function recordHand(uint256 handId, uint256 tableId, address[] winners, uint256[] payouts, address[] losers, uint256 pot)",
 ] as const;
 
-const TESTNET_RPC = "https://evmrpc-testnet.0g.ai";
-const TESTNET_EXPLORER = "https://chainscan-galileo.0g.ai";
+const TESTNET_RPC = "https://rpc.sepolia.mantle.xyz";
+const TESTNET_EXPLORER = "https://explorer.sepolia.mantle.xyz";
 
 function getProvider(): ethers.JsonRpcProvider {
   const rpc = process.env.ZG_RPC_URL || TESTNET_RPC;
@@ -91,8 +91,8 @@ export async function getHandSettledEvents(
 }
 
 export function getExplorerTxUrl(txHash: string): string {
-  const isMainnet = process.env.ZG_RPC_URL?.includes("evmrpc.0g.ai") &&
-    !process.env.ZG_RPC_URL?.includes("testnet");
-  const base = isMainnet ? "https://chainscan.0g.ai" : TESTNET_EXPLORER;
+  const isMainnet = process.env.ZG_RPC_URL?.includes("rpc.mantle.xyz") &&
+    !process.env.ZG_RPC_URL?.includes("sepolia");
+  const base = isMainnet ? "https://explorer.mantle.xyz" : TESTNET_EXPLORER;
   return `${base}/tx/${txHash}`;
 }

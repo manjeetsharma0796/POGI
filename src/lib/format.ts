@@ -1,14 +1,14 @@
 /**
  * Shared display helpers for the P0GI UI.
- * Everything on-chain is CHIP (ERC20) on the 0G Galileo Testnet (chain 16602).
+ * Everything on-chain is CHIP (ERC20) on the Mantle Sepolia Testnet (chain 5003).
  * CHIP has 18 decimals. 1 game-cent = 0.01 CHIP.
  */
 
-export const ZG_CHAIN_ID = 16602
+export const ZG_CHAIN_ID = 5003
 export const ZG_RPC_URL =
-  process.env.NEXT_PUBLIC_ZG_RPC_URL || "https://evmrpc-testnet.0g.ai"
+  process.env.NEXT_PUBLIC_ZG_RPC_URL || "https://rpc.sepolia.mantle.xyz"
 export const ZG_EXPLORER =
-  process.env.NEXT_PUBLIC_ZG_EXPLORER || "https://chainscan-galileo.0g.ai"
+  process.env.NEXT_PUBLIC_ZG_EXPLORER || "https://explorer.sepolia.mantle.xyz"
 
 export const TOKEN_SYMBOL = "CHIP"
 export const TOKEN_DECIMALS = 18
@@ -41,12 +41,12 @@ export function formatWei(wei: bigint | string | number, decimals = 0): string {
   return `${whole}.${fracStr} ${TOKEN_SYMBOL}`
 }
 
-/** Tx detail URL — links to 0G chain explorer. */
+/** Tx detail URL — links to Mantle explorer. */
 export function explorerTxUrl(hash: string): string {
   return `${ZG_EXPLORER}/tx/${hash}`
 }
 
-/** Address URL on 0G explorer. */
+/** Address URL on Mantle explorer. */
 export function explorerAddressUrl(address: string): string {
   return `${ZG_EXPLORER}/address/${address}`
 }
@@ -63,4 +63,4 @@ export function truncateHash(hash: string, head = 8, tail = 6): string {
   return truncateAddress(hash, head, tail)
 }
 
-export const NETWORK_LABEL = "0G · Galileo Testnet"
+export const NETWORK_LABEL = "Mantle · Sepolia Testnet"

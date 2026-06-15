@@ -5,10 +5,10 @@ import Link from "next/link"
 import { useSelectedAgent } from "@/providers/selected-agent-provider"
 
 const MODEL_NAMES: Record<string, string> = {
-  "meta/llama-3.3-70b-instruct": "0G Compute",
-  "mistralai/mistral-small-4-119b-2603": "0G Compute",
-  "nvidia/llama-3.3-nemotron-super-49b-v1": "0G Compute",
-  "meta/llama-3.1-8b-instruct": "0G Compute",
+  "meta/llama-3.3-70b-instruct": "NVIDIA NIM",
+  "mistralai/mistral-small-4-119b-2603": "NVIDIA NIM",
+  "nvidia/llama-3.3-nemotron-super-49b-v1": "NVIDIA NIM",
+  "meta/llama-3.1-8b-instruct": "NVIDIA NIM",
   "claude-sonnet-4-20250514": "Premium Model",
   "gemini-2.5-flash": "Premium Model",
   "gpt-4o": "Premium Model",
@@ -112,7 +112,7 @@ export function AgentStatusBar({ buyInCents }: { buyInCents?: number } = {}) {
       {/* Divider */}
       <div className="w-px h-4 bg-[#1a2236] shrink-0" />
 
-      {/* Balances — A0GI on 0G Testnet */}
+      {/* Balances — CHIP on Mantle Testnet */}
       <div className="flex items-center gap-2 shrink-0">
         <span className="text-xs font-mono text-white/70">
           {selectedAgent.balances

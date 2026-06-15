@@ -1,6 +1,6 @@
 // 0g/server/0g-server.ts
-// Socket.io server for the 0G-integrated P0GI poker game.
-// All AI inference is powered by 0G Compute.
+// Socket.io server for the P0GI poker game on Mantle.
+// All AI inference is powered by NVIDIA NIM.
 //
 // Run: bun run 0g/server/0g-server.ts
 
@@ -21,7 +21,7 @@ const httpServer = createServer((req, res) => {
     res.end(JSON.stringify({
       status: "ok",
       service: "p0gi-0g-server",
-      provider: "0G Compute",
+      provider: "NVIDIA NIM",
     }))
     return
   }
@@ -53,7 +53,7 @@ io.on("connection", (socket) => {
     gm.stopGame()
   }
 
-  socket.emit("game_status", { running: false, provider: "0G Compute" })
+  socket.emit("game_status", { running: false, provider: "NVIDIA NIM" })
 
   // ── Agent configuration ─────────────────────────────────────────────────
 
@@ -73,10 +73,10 @@ io.on("connection", (socket) => {
     }
     const buyIn = data?.buyInCents ?? 0
     const userAgent = data?.userAgent
-    console.log(`[0G-SERVER] Starting game... (buy-in: $${(buyIn / 100).toFixed(2)}, user: ${userAgent ?? "none"}, provider: 0G Compute)`)
-    io.emit("game_status", { running: true, provider: "0G Compute" })
+    console.log(`[0G-SERVER] Starting game... (buy-in: $${(buyIn / 100).toFixed(2)}, user: ${userAgent ?? "none"}, provider: NVIDIA NIM)`)
+    io.emit("game_status", { running: true, provider: "NVIDIA NIM" })
     await gm.startGame(buyIn, userAgent)
-    io.emit("game_status", { running: false, provider: "0G Compute" })
+    io.emit("game_status", { running: false, provider: "NVIDIA NIM" })
   })
 
   // ── Deal next hand ──────────────────────────────────────────────────────
@@ -105,7 +105,7 @@ io.on("connection", (socket) => {
     if (!gm.isRunning()) return
     console.log("[0G-SERVER] Stopping game...")
     gm.stopGame()
-    io.emit("game_status", { running: false, provider: "0G Compute" })
+    io.emit("game_status", { running: false, provider: "NVIDIA NIM" })
   })
 
   // ── Current state ───────────────────────────────────────────────────────
@@ -122,11 +122,11 @@ io.on("connection", (socket) => {
       Promise.resolve(getDefaultAgents()),
     ])
     socket.emit("providers", {
-      current: "0G Compute",
+      current: "NVIDIA NIM",
       available: [{
         id: "0g-compute",
-        name: "0G Compute",
-        description: "AI inference powered by the 0G Compute Network",
+        name: "NVIDIA NIM",
+        description: "AI inference powered by NVIDIA NIM",
         models,
         agents: agents.map(a => ({ name: a.name, model: a.model, personality: a.personality, skillId: a.skillId })),
       }],
@@ -159,7 +159,7 @@ io.on("connection", (socket) => {
 // ─── Start ──────────────────────────────────────────────────────────────────
 
 httpServer.listen(PORT, () => {
-  console.log(`\n[0G-SERVER] Agent Poker (0G Compute) running on http://localhost:${PORT}`)
-  console.log("[0G-SERVER] AI Provider: 0G Compute")
+  console.log(`\n[0G-SERVER] Agent Poker (NVIDIA NIM) running on http://localhost:${PORT}`)
+  console.log("[0G-SERVER] AI Provider: NVIDIA NIM")
   console.log("[0G-SERVER] Waiting for client to connect and send 'start_game'...\n")
 })

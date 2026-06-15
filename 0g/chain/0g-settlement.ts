@@ -1,5 +1,5 @@
 /**
- * 0g-settlement.ts -- ERC20 CHIP token settlement on 0G Chain.
+ * 0g-settlement.ts -- ERC20 CHIP token settlement on Mantle.
  *
  * Unit mapping (CHIP has 18 decimals, same as ETH):
  *   game world uses "cents" (100 cents = 1 CHIP)
@@ -20,9 +20,9 @@ import { recordHandOnZgChain } from "./0g-chain";
 // Constants
 // ---------------------------------------------------------------------------
 
-const TESTNET_RPC = "https://evmrpc-testnet.0g.ai";
-const CHAIN_ID = 16602;
-const TESTNET_EXPLORER = "https://chainscan-galileo.0g.ai";
+const TESTNET_RPC = "https://rpc.sepolia.mantle.xyz";
+const CHAIN_ID = 5003;
+const TESTNET_EXPLORER = "https://explorer.sepolia.mantle.xyz";
 
 /** 1 game-cent = 10^16 wei = 0.01 CHIP */
 const WEI_PER_CENT = BigInt("10000000000000000"); // 10^16
