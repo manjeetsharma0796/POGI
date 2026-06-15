@@ -1,0 +1,6 @@
+# Never upload secrets to Vercel (these exist locally but are gitignored)
+.env
+.env.local
+.env*.local
+0g/data
+0g/chain/.env

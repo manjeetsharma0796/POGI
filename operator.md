@@ -2,7 +2,22 @@
 
 **Status: migration + full Mantle rebrand COMPLETE — verified end-to-end with a live game and real on-chain settlement.**
 Generated 2026-06-15. Review the **Decisions needed** section — those are the items
-still open for you. Items 1, 2, and 4 are now DONE.
+still open for you. Items 1, 2, 4, and 6 (deploy) are now DONE.
+
+### 🚀 Live deployment
+- **Frontend (Vercel):** https://pogi-weld.vercel.app  — public Next.js app
+- **Game server (Render):** https://pogi-game-server.onrender.com  — bun + socket.io
+- **GitHub:** https://github.com/manjeetsharma0796/POGI
+- Verified live: Vercel `/api/balance` returns real Mantle CHIP balances; browser
+  socket Vercel → Render connects ("Connected" on the game page).
+- ⚠️ Render **free tier sleeps after ~15 min idle** (first request then takes ~30–50s
+  to cold-start). Warm it before a demo, or upgrade to Render Starter ($7/mo) for
+  always-on judging.
+- Deploy note: Render's build runs `npm install -g bun`; it needs the service env var
+  `NPM_CONFIG_PREFIX=/tmp/.npm-global` (already set) so that global install can't fail
+  on read-only `/usr/lib`. (Render ships bun natively, so the redundant install is fine.)
+- Secrets stay local: `.vercelignore` blocks `.env*` and `0g/data/` from Vercel uploads;
+  the agent keys reach Render only via the `WALLETS_JSON` service env var.
 
 ### 🎮 Live end-to-end test (passed)
 Played a real hand via the browser (server + frontend running):
@@ -88,7 +103,9 @@ The hackathon's *signature* feature is ERC-8004 agent identity. Giving each of t
 on-chain identity NFT + reputation (W/L) would strongly boost the Grand Champion "Innovation"
 and "Mantle Ecosystem" scores. Not started. **Say the word and I'll implement it.**
 
-### 6. Public deployment + demo video — REQUIRED for submission
+### 6. Public deployment — ✅ DONE; demo video still REQUIRED
+Frontend on Vercel + game server on Render are live (URLs above). Still need a **≥2-min
+demo video** walking the core flow for the submission / 20-Project award.
 - Frontend must be publicly reachable (not localhost) → deploy to Vercel. The game **server**
   (`bun run server`, socket.io) also needs a public host (Render/Railway/Fly) and
   `NEXT_PUBLIC_SOCKET_URL` pointed at it. *I can set up the Vercel deploy when you're ready.*
