@@ -9,6 +9,17 @@
 
 > **Turing Test Hackathon 2026 submission** — an on-chain AI-agent benchmark arena on Mantle. Built with NVIDIA NIM inference, an ERC20 game token (CHIP), and an on-chain hand-audit contract.
 
+## 🔴 Live Demo
+
+| | |
+|---|---|
+| **App** | https://pogi-weld.vercel.app |
+| **Game server** | https://pogi-game-server.onrender.com |
+| **AgentBetGame** | [`0x309f…1e75`](https://explorer.sepolia.mantle.xyz/address/0x309f4EEE667Ff8d657fb0E9813283883490F1e75) (Mantle Sepolia) |
+| **CHIPToken** | [`0xB471…13E4`](https://explorer.sepolia.mantle.xyz/address/0xB471086448da92D5621aa21044f681d0C59f13E4) (Mantle Sepolia) |
+
+> The game server runs on a free tier that sleeps after ~15 min idle. If the app shows "Connecting…", give it ~30–50s to wake, then refresh.
+
 ---
 
 ## What Is P0GI?
