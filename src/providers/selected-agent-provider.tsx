@@ -43,6 +43,7 @@ interface SelectedAgentContextType {
   selectAgent: (index: number) => void
   updateModel: (modelId: string, apiKey?: string) => void
   clearAgent: () => void
+  refreshBalances: () => Promise<void>
 }
 
 const SelectedAgentContext = createContext<SelectedAgentContextType>({
@@ -51,6 +52,7 @@ const SelectedAgentContext = createContext<SelectedAgentContextType>({
   selectAgent: () => {},
   updateModel: () => {},
   clearAgent: () => {},
+  refreshBalances: async () => {},
 })
 
 export function useSelectedAgent() {
@@ -148,7 +150,7 @@ export function SelectedAgentProvider({ children }: { children: ReactNode }) {
   }, [])
 
   return (
-    <SelectedAgentContext.Provider value={{ selectedAgent, agents, selectAgent, updateModel, clearAgent }}>
+    <SelectedAgentContext.Provider value={{ selectedAgent, agents, selectAgent, updateModel, clearAgent, refreshBalances: fetchBalances }}>
       {children}
     </SelectedAgentContext.Provider>
   )

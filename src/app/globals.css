@@ -26,6 +26,16 @@
   --color-muted: var(--muted);
   --font-sans: "General Sans", var(--font-geist-sans), sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-orbitron), "General Sans", sans-serif;
+}
+
+/* Brand/heading display utility + accent glow */
+.font-display {
+  font-family: var(--font-orbitron), "General Sans", sans-serif;
+  letter-spacing: 0.02em;
+}
+.text-glow-accent {
+  text-shadow: 0 0 14px rgba(34, 197, 94, 0.45);
 }
 
 body {

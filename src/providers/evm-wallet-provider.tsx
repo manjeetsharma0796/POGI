@@ -88,6 +88,7 @@ export function EvmWalletProvider({ children }: { children: ReactNode }) {
       const chainId = parseInt(chainIdHex, 16)
 
       if (accounts[0]) {
+        localStorage.setItem("wallet_connected", "1")
         setState(prev => ({
           ...prev,
           address: accounts[0],
@@ -103,6 +104,7 @@ export function EvmWalletProvider({ children }: { children: ReactNode }) {
   }, [fetchBalance])
 
   const disconnect = useCallback(() => {
+    localStorage.removeItem("wallet_connected")
     setState({
       address: null,
       chainId: null,
@@ -148,20 +150,27 @@ export function EvmWalletProvider({ children }: { children: ReactNode }) {
     eth.on("accountsChanged", handleAccountsChanged)
     eth.on("chainChanged", handleChainChanged)
 
-    // Check if already connected
-    eth.request({ method: "eth_accounts" }).then((accounts: string[]) => {
-      if (accounts.length > 0) {
-        eth.request({ method: "eth_chainId" }).then((chainIdHex: string) => {
-          setState(prev => ({
-            ...prev,
-            address: accounts[0],
-            chainId: parseInt(chainIdHex, 16),
-            isConnected: true,
-          }))
-          fetchBalance(accounts[0])
-        })
-      }
-    })
+    // Only auto-restore the session if the user explicitly connected before.
+    // A first-time visitor's wallet is never queried on load, so MetaMask can
+    // never prompt on refresh — connecting is strictly click-driven.
+    if (localStorage.getItem("wallet_connected") === "1") {
+      eth.request({ method: "eth_accounts" }).then((accounts: string[]) => {
+        if (accounts.length > 0) {
+          eth.request({ method: "eth_chainId" }).then((chainIdHex: string) => {
+            setState(prev => ({
+              ...prev,
+              address: accounts[0],
+              chainId: parseInt(chainIdHex, 16),
+              isConnected: true,
+            }))
+            fetchBalance(accounts[0])
+          })
+        } else {
+          // MetaMask no longer reports an account — clear the stale flag.
+          localStorage.removeItem("wallet_connected")
+        }
+      })
+    }
 
     return () => {
       eth.removeListener("accountsChanged", handleAccountsChanged)

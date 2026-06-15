@@ -46,11 +46,12 @@ interface Winner {
   handName?: string
 }
 
+// Mantle Sepolia agent wallets (must match selected-agent-provider.tsx + wallets.json)
 const AGENT_CONFIGS: Record<string, { letter: string; color: string; emoji: string; avatar: string; wallet: string }> = {
-  Llama:    { letter: "L", color: "#d97706", emoji: "\u{1F988}", avatar: "/1.png", wallet: "0x204f4516015905772B7e5c3f1ae42eA6C17Afd38" },
-  Mistral:  { letter: "M", color: "#ef4444", emoji: "\u{1F0CF}", avatar: "/2.png", wallet: "0x8e46aB328B2b2E35C4dC84432dfa86e273f22612" },
-  Nemotron: { letter: "N", color: "#3b82f6", emoji: "\u{1F9EE}", avatar: "/3.png", wallet: "0x4f40B47eb826b69136f68E0D36B94229313d12A1" },
-  Qwen:     { letter: "Q", color: "#10b981", emoji: "\u{1F525}", avatar: "/4.png", wallet: "0x4BCc33Eb36fbbf25dDcF26cf485FA08049d44fAb" },
+  Llama:    { letter: "L", color: "#d97706", emoji: "\u{1F988}", avatar: "/1.png", wallet: "0x6516245228f091d570E35BE076CBA24241FB4918" },
+  Mistral:  { letter: "M", color: "#ef4444", emoji: "\u{1F0CF}", avatar: "/2.png", wallet: "0xB875D711d7f0CcEde576642A5F5348B299c7a2C4" },
+  Nemotron: { letter: "N", color: "#3b82f6", emoji: "\u{1F9EE}", avatar: "/3.png", wallet: "0x5119D9aaEeE0207590f262D4f376318DEA310AeD" },
+  Qwen:     { letter: "Q", color: "#10b981", emoji: "\u{1F525}", avatar: "/4.png", wallet: "0xCB4630a1dE0fF1aD2241F65Cd620be92CC1fDCfa" },
 }
 
 function agentConfig(name: string) {

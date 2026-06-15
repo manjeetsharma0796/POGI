@@ -25,11 +25,40 @@ const ALL_MODELS = [...FREE_MODELS, ...PREMIUM_MODELS]
 const SEAT_AVATARS = ["/1.png", "/2.png", "/3.png", "/4.png"]
 
 export default function AgentsPage() {
-  const { selectedAgent, agents, selectAgent, updateModel } = useSelectedAgent()
+  const { selectedAgent, agents, selectAgent, updateModel, refreshBalances } = useSelectedAgent()
   const [chatOpen, setChatOpen] = useState(false)
   const [copiedAddr, setCopiedAddr] = useState<string | null>(null)
   const [showApiKey, setShowApiKey] = useState(false)
   const [localApiKey, setLocalApiKey] = useState("")
+  const [fundingAgent, setFundingAgent] = useState<string | null>(null)
+
+  // CHIP faucet — top up a chosen agent's wallet from the treasury.
+  const fundAgent = useCallback(async (e: React.MouseEvent, name: string) => {
+    e.stopPropagation()
+    if (fundingAgent) return
+    setFundingAgent(name)
+    const t = toast.loading(`Requesting CHIP for ${name}…`, { style: { background: "#0c1018", border: "1px solid #1a2236", color: "#bbb" } })
+    try {
+      const res = await fetch("/api/faucet", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ agent: name, amount: 5000 }),
+      })
+      const data = await res.json()
+      if (!res.ok || !data.ok) throw new Error(data.error ?? "faucet failed")
+      toast.success(`+5,000 CHIP → ${name}`, {
+        id: t,
+        description: `New balance: ${parseFloat(data.newBalance).toFixed(0)} CHIP`,
+        action: { label: "View tx ↗", onClick: () => window.open(data.explorer, "_blank") },
+        style: { background: "#0c1018", border: "1px solid #f59e0b", color: "#fff" },
+      })
+      await refreshBalances()
+    } catch (err: any) {
+      toast.error("Faucet failed", { id: t, description: String(err?.message ?? "").slice(0, 90), style: { background: "#0c1018", border: "1px solid #ef4444", color: "#ef4444" } })
+    } finally {
+      setFundingAgent(null)
+    }
+  }, [fundingAgent, refreshBalances])
 
   const copyAddress = useCallback((addr: string) => {
     navigator.clipboard?.writeText(addr)
@@ -74,7 +103,7 @@ export default function AgentsPage() {
         {/* ── Header ──────────────────────────────────────────────── */}
         <div className="flex items-end justify-between">
           <div>
-            <h1 className="text-3xl font-extrabold text-white tracking-tight" style={{ fontFamily: "var(--font-geist-sans)" }}>
+            <h1 className="text-3xl font-extrabold text-white tracking-tight font-display">
               Choose Your Agent
             </h1>
             <p className="text-sm text-[#666] mt-1">
@@ -154,6 +183,23 @@ export default function AgentsPage() {
                         <span className="text-[11px] font-mono text-white/70">
                           {agent.balances ? `${parseFloat(agent.balances.usdc).toFixed(2)} CHIP` : "loading..."}
                         </span>
+                        <button
+                          type="button"
+                          onClick={(e) => fundAgent(e, agent.name)}
+                          disabled={fundingAgent === agent.name}
+                          title={`Fund ${agent.name} with 5,000 CHIP`}
+                          aria-label={`Fund ${agent.name} with 5,000 CHIP`}
+                          className="flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] font-semibold cursor-pointer
+                            border border-[#f59e0b]/40 bg-[#f59e0b]/10 text-[#fbbf24] transition-colors duration-200
+                            hover:bg-[#f59e0b]/25 hover:border-[#f59e0b]/70 disabled:opacity-50 disabled:cursor-wait"
+                        >
+                          {fundingAgent === agent.name ? (
+                            <svg className="animate-spin w-3 h-3" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeDasharray="32" strokeDashoffset="12" /></svg>
+                          ) : (
+                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" /></svg>
+                          )}
+                          Fund
+                        </button>
                       </div>
                     </div>
                   </div>
